@@ -1,0 +1,49 @@
+/* Contact Us — page-specific styles
+   (main_page_style.css is also loaded for shared layout) */
+
+/* Make hero text pop slightly more on this page */
+.hero .hero-content h1 {
+  letter-spacing: 0.5px;
+}
+
+.hero .hero-content p {
+  opacity: 0.95;
+}
+
+/* Contact grid */
+.contact-section .contact-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-section .contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+}
+
+/* Emoji icon style */
+.contact-section .emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Phone link appearance */
+.phone-link {
+  color: #007bff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.phone-link:hover {
+  text-decoration: underline;
+}
+
+/* Tighten section spacing on small screens */
+@media (max-width: 576px) {
+  .contact-section .contact-card {
+    padding: 1.25rem;
+  }
+}

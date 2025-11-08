@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>Book Now | MouseMop Cleaning – Professional Home Cleaning Services</title>
+  <meta name="description" content="Book your next home cleaning with MouseMop Cleaning in Walnut Creek, CA. Quick, reliable, and affordable cleaning services including move-in, move-out, and deep cleaning options." />
+  <meta name="keywords" content="book cleaning, house cleaning service, deep cleaning, move out cleaning, move in cleaning, MouseMop Cleaning, Walnut Creek cleaners, professional home cleaning, schedule cleaning online, cleaning app" />
+  <meta name="author" content="MouseMop Cleaning" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="public/images/mousemop_logo.png" />
+  <link rel="shortcut icon" href="public/images/mousemop_logo.png" type="image/x-icon" />
+
+  <!-- Open Graph / Social Media Meta -->
+  <meta property="og:title" content="Book Now | MouseMop Cleaning" />
+  <meta property="og:description" content="Book your professional home or move-out cleaning service with MouseMop Cleaning. Fast, friendly, and trusted cleaners in Walnut Creek, CA." />
+  <meta property="og:image" content="public/images/mousemop_logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imagesquare200-ops.github.io/Image-Square-MopMuse-Cleaning/book_now.html" />
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="public/css/main_page_style.css" />
+  <link rel="stylesheet" href="public/css/book_now.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="home_page.html">MouseMop Cleaning</a>
+      <div class="d-flex gap-2">
+        <a href="home_page.html" class="btn btn-outline-primary">Home</a>
+        <a href="app_home_page.html" class="btn btn-outline-primary">App</a>
+        <a href="book_now.html" class="btn btn-primary">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero text-center mt-5 pt-5">
+    <div class="hero-content">
+      <h1>Book a Cleaning</h1>
+      <p>Quick, reliable, and easy to schedule — just tell us when and where.</p>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section class="container text-center my-5 booking-section">
+    <h2 class="mb-4">Request Your Cleaning Appointment</h2>
+    <p class="lead">
+      Fill out the form below and your email app will open automatically with all your booking details.
+    </p>
+
+    <form id="bookingForm" onsubmit="prepareEmail(event)" class="mx-auto text-start" style="max-width: 600px;">
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" id="name" name="name" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="tel" id="phone" name="phone" class="form-control" placeholder="(415) 583-1165" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="service" class="form-label">Select a Service</label>
+        <select id="service" name="service" class="form-select" required>
+          <option value="">Choose...</option>
+          <option value="Home Cleaning">Home Cleaning</option>
+          <option value="Move-In Cleaning">Move-In Cleaning</option>
+          <option value="Move-Out Cleaning">Move-Out Cleaning</option>
+          <option value="Deep Cleaning">Deep Cleaning</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="date" class="form-label">Preferred Date</label>
+        <input type="date" id="date" name="date" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="notes" class="form-label">Additional Notes</label>
+        <textarea id="notes" name="notes" rows="4" class="form-control" placeholder="Special requests or details..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mt-3">Send Booking Request</button>
+    </form>
+
+    <div class="mt-5 text-center">
+      <a href="home_page.html" class="btn btn-outline-secondary me-2">Back to Home</a>
+      <a href="app_home_page.html" class="btn btn-success">Download the App</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-light text-center py-4">
+    <p>© 2025 MouseMop Cleaning | Walnut Creek, CA | Call (415) 583-1165</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Script -->
+  <script>
+    function prepareEmail(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const notes = document.getElementById("notes").value;
+
+      // Format the body neatly
+      const body =
+        `Name: ${name}\n\n` +
+        `Email: ${email}\n\n` +
+        `Phone: ${phone}\n\n` +
+        `Service: ${service}\n\n` +
+        `Preferred Date: ${date}\n\n` +
+        `Notes: ${notes}`;
+
+      // Build mailto link
+      const mailtoLink = `mailto:mousemopcleaning@gmail.com?subject=New Booking Request from ${encodeURIComponent(name)}&body=${encodeURIComponent(body)}`;
+
+      // Open the user's email app
+      window.location.href = mailtoLink;
+
+      // After 1.5 seconds, redirect to confirmation page
+      setTimeout(() => {
+        window.location.href = "email_response_page.html";
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

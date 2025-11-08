@@ -1,0 +1,118 @@
+/* ===============================
+   General Page Setup
+================================*/
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===============================
+   Navbar
+================================*/
+.navbar {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.navbar-brand {
+  color: #007bff !important;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* ===============================
+   Hero Section
+================================*/
+.hero {
+  background: url('../images/home_screen.png') center center / cover no-repeat fixed;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35); /* overlay for text readability */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+}
+
+.hero a.btn {
+  font-size: 1.1rem;
+  padding: 10px 25px;
+  border-radius: 6px;
+}
+
+/* ===============================
+   Animation
+================================*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   Services Section
+================================*/
+section.container {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+h2,
+h4 {
+  color: #007bff;
+}
+
+.container p {
+  color: #555;
+}
+
+/* ===============================
+   Footer
+================================*/
+footer {
+  background-color: #f1f1f1;
+  color: #333;
+  margin-top: 50px;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 20px 0;
+}
